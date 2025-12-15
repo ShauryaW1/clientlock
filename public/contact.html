@@ -1,0 +1,189 @@
+\<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | Client Lock AI</title>
+    <meta name="description" content="Book a demo or email us directly." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="brand" href="./index.html" aria-label="Home">
+          <span class="brand__mark">AI</span>
+<span class="brand__text">Client Lock</span>
+        </a>
+
+        <button class="navToggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" id="nav">
+          <a href="./solutions.html">Solutions</a>
+          <a href="./solutions.html#pricing">Pricing</a>
+          <a href="./contact.html" aria-current="page">Contact</a>
+          <a class="btn btn--small" href="#book">Book a demo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="pageHero">
+        <div class="container pageHero__inner">
+          <h1>Contact</h1>
+          <p class="lead">Book a demo or email directly. Keep it simple. Move fast.</p>
+
+          <div class="pageHero__cta">
+            <a class="btn" href="#book">Book a demo</a>
+            <a class="btn btn--ghost" href="mailto:shauryawadhwa@icloud.com">Email us</a>
+          </div>
+
+          <div class="contactDirect">
+            <div class="contactDirect__label">Direct email</div>
+            <div class="contactDirect__value">shauryawadhwa@icloud.com</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="book">
+        <div class="container section__head">
+          <h2>Book a demo</h2>
+          <p class="muted">This form saves your lead locally on the server. You can swap it to a CRM later.</p>
+        </div>
+
+        <div class="container contactGrid">
+          <div class="card">
+            <h3>What we will ask on the demo</h3>
+            <ul class="bullets">
+              <li>What trade are you in and what jobs you want most</li>
+              <li>How you handle missed calls today</li>
+              <li>Your service area and booking rules</li>
+              <li>The top 10 questions you get every week</li>
+            </ul>
+
+            <div class="note">
+              <div class="note__title">If your process is chaos, the automation will be chaos.</div>
+              <div class="note__text muted">We can help you tighten it, but you need to be honest about how you operate.</div>
+            </div>
+          </div>
+
+          <form class="form" id="leadForm">
+            <div class="formRow">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" placeholder="e.g., Shaurya Wadhwa" required />
+            </div>
+
+            <div class="formRow">
+              <label for="business">Business name</label>
+              <input id="business" name="business" type="text" placeholder="e.g., Auckland Plumbing Co" required />
+            </div>
+
+            <div class="formRow gridTwo">
+              <div>
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" placeholder="e.g., 021 123 4567" required />
+              </div>
+              <div>
+                <label for="trade">Trade</label>
+                <select id="trade" name="trade" required>
+                  <option value="" selected disabled>Select</option>
+                  <option>Plumber</option>
+                  <option>Electrician</option>
+                  <option>HVAC / Heat Pumps</option>
+                  <option>Roofer</option>
+                  <option>Builder</option>
+                  <option>Drainlayer</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="formRow">
+              <label for="suburb">Suburb</label>
+              <input id="suburb" name="suburb" type="text" placeholder="e.g., Mt Eden" required />
+            </div>
+
+            <div class="formRow">
+              <label for="need">What do you want handled first?</label>
+              <textarea
+                id="need"
+                name="need"
+                rows="4"
+                placeholder="e.g., Missed calls during the day and website enquiries after hours."
+                required
+              ></textarea>
+            </div>
+
+            <button class="btn btn--full" type="submit">Submit</button>
+            <p class="fineprint" id="formStatus" aria-live="polite"></p>
+
+            <div class="divider"></div>
+
+            <a class="btn btn--ghost btn--full" href="mailto:shauryawadhwa@icloud.com?subject=Tradie%20Reception%20AI%20Demo&body=Hi%20Shaurya%2C%0A%0AI%20want%20a%20demo.%20My%20trade%20is%3A%20%0AMy%20suburb%20is%3A%20%0AI%20miss%20calls%20because%3A%20%0A%0AThanks%2C">
+              Email instead
+            </a>
+          </form>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="container footer__inner">
+          <div>
+            <div class="brand brand--footer">
+              <span class="brand__mark">AI</span>
+              <span class="brand__text">Client Lock</span>
+            </div>
+            <p class="muted">Capture every enquiry. Book more quotes. Stop losing jobs.</p>
+          </div>
+
+          <div class="footer__links">
+            <a href="./index.html">Home</a>
+            <a href="./solutions.html">Solutions</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script src="./script.js"></script>
+    <script>
+      const form = document.getElementById("leadForm");
+      const statusEl = document.getElementById("formStatus");
+
+      form?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        statusEl.textContent = "";
+
+        const data = Object.fromEntries(new FormData(form).entries());
+
+        try {
+          const res = await fetch("/api/lead", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+          });
+
+          const out = await res.json().catch(() => ({}));
+
+          if (!res.ok || !out.ok) {
+            statusEl.textContent = "Something broke. Please email us directly.";
+            return;
+          }
+
+          form.reset();
+          statusEl.textContent = "Submitted. We will reach out shortly.";
+        } catch {
+          statusEl.textContent = "Network error. Please email us directly.";
+        }
+      });
+    </script>
+  </body>
+</html>
+
